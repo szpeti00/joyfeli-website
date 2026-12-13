@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
-<div class="container mt-custom my-5">
+<div class="container my-5">
     <h1 class="text-center mb-4">{{ title_display }}</h1>
     
     {% if last_updated %}
@@ -15,7 +15,6 @@ layout: layouts/base.njk
     </section>
     {% endfor %}
     
-    <a href="{{ pdf_link }}">
-        <button class="btn custom-btn" aria-label="{{ button_label }}">{{ button_text }}</button>
-    </a>
+    <a href="{{ pdf_link }}" class="btn custom-btn" aria-label="{{ button_label }}">{{ button_text }}</a>
+
 </div>

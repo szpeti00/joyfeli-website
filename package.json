@@ -6,8 +6,8 @@
     "build": "npm run build-css && npm run minify-js && npm run minify-css && eleventy",
     "build-css": "postcss src/css/bootstrap.min.css -o dist/css/bootstrap.purged.css",
     "watch-css": "chokidar \"src/css/**/*.css\" \"src/**/*.{html,njk,md,js}\" -c \"npm run build-css && npm run minify-css\"",
-    "serve": "npm run build-css && npm run minify-css && concurrently \"npm run watch-css\" \"eleventy --serve\"",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "watch-js": "chokidar \"src/js/**/*.js\" -c \"npm run minify-js\"",
+    "serve": "npm run build-css && npm run minify-css && npm run minify-js && concurrently \"npm run watch-css\" \"npm run watch-js\" \"eleventy --serve\"",    "test": "echo \"Error: no test specified\" && exit 1",
     "minify-js": "terser src/js/script.js -o dist/js/script.min.js --compress --mangle",
     "minify-css": "csso src/css/styles.css -o dist/css/styles.min.css"
   },

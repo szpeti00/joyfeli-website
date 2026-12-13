@@ -157,14 +157,15 @@ tab_info:
           text: Outdoor
 tab_pricing:
   title: Which coaching package?
-  intro_text: >-
+  intro_text:
     Every woman has her own needs, goals and preferences. Explore the different
     options and **discover which type** of coaching suits you best. Not sure
     which option is right for you? **Feel free to get in touch.** We can discuss
     your goals together and find the approach that best fits your needs.
 
-
     **Online Coaching** is available **all year round**, so you can work towards your goals with personal guidance wherever you are. **Live** and **Hybrid Coaching** are available from **November through April**.
+  cta_button: ""
+  modal_title: ""
   packages:
     - id: onlinecoaching
       title: Online Coaching

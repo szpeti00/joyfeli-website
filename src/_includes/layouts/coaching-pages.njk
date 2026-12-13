@@ -1,6 +1,8 @@
 ---
 layout: layouts/base.njk
 ---
+{% set modal = modalForm[locale] or modalForm.nl %}
+
 <!-- Hero Section -->
 <section class="hero-section overflow-hidden">
   <div class="container position-relative">
@@ -108,7 +110,7 @@ layout: layouts/base.njk
           {% for package in tab_pricing.packages %}
           <div class="col-md-6 col-lg-6">
             <div class="card">
-              <div class="card-body custom-color p-4 p-lg-5">
+              <div class="card-body custom-color p-4 p-lg-5 d-flex flex-column">
                 <h5 class="card-title text-center fs-4">{{ package.title }}</h5>
                 <p class="card-text fs-lg-4 text-stacking">
                   {% include "icons/calendar-icon.njk" %}<span class="ps-2 ps-lg-3">{{ package.duration }}</span>
@@ -121,7 +123,7 @@ layout: layouts/base.njk
                     {% include "icons/price-icon.njk" %}<span class="ps-2 ps-lg-3">{{ package.price_solo }}</span>
                   {% endif %}
                 </p>
-                <div class="card-text">
+                <div class="card-text mb-3">
                   {% for item in package.features %}
                   <div class="text-stacking">
                     {% include "icons/check-icon.njk" %}<span class="ps-2 ps-lg-3">{{ item }}</span>
@@ -135,10 +137,20 @@ layout: layouts/base.njk
                     <div class="mt-2">{{ package.more_info | markdown | safe }}</div>
                   </div>
                 </div>
+                  <button
+                    type="button"
+                    class="btn custom-btn w-100 mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#bookingModal"
+                    data-package="{{ package.title }}"
+                    data-has-duo="{{ 'true' if package.price_duo else 'false' }}"
+                  >
+                  {{ package.cta_button or tab_pricing.cta_button or modal.cta_button }}
+                </button>
               </div>
             </div>
           </div>
-          {% endfor %}
+          {% endfor %}          
         </div>
       </div>
     </div>
@@ -147,5 +159,91 @@ layout: layouts/base.njk
   <div class="mt-3 text-center">
     <button id="prevTabBtn" class="btn custom-btn mx-3 fs-5" aria-label="Previous tab" disabled>{% include "icons/arrow-left-icon.njk" %}</button>
     <button id="nextTabBtn" class="btn custom-btn mx-3 fs-5" aria-label="Next tab">{% include "icons/arrow-right-icon.njk" %}</button>
+  </div>
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bookingModalLabel">{{ tab_pricing.modal_title or modal.modal_title }}</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            name="package-inquiry"
+            class="needs-validation"
+            novalidate
+          >
+            <input type="hidden" name="form-name" value="package-inquiry" />
+            <div class="visually-hidden">
+              <label>Don't fill this out if you're human:<input name="bot-field"></label>
+            </div>
+
+            <div class="mb-3">
+              <label for="modal-package" class="form-label">{{ modal.labels.package }}</label>
+              <select class="form-select" id="modal-package" name="package" required>
+                {% for package in tab_pricing.packages %}
+                  <option
+                    value="{{ package.title }}"
+                    data-has-duo="{{ 'true' if package.price_duo else 'false' }}"
+                    data-price-solo="{{ package.price_solo }}"
+                    data-price-duo="{{ package.price_duo or '' }}"
+                  >
+                    {{ package.title }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <!-- Only show this when the chosen package has price_duo -->
+            <div class="mb-3 d-none" id="modal-duo-wrapper">
+              <label class="form-label d-block">{{ modal.labels.session_type }}</label>
+              <div class="d-flex gap-2">
+                <input type="radio" class="btn-check" name="session_type" id="type-solo" value="Solo" autocomplete="off" checked>
+                <label class="btn pill-toggle flex-fill" for="type-solo">Solo</label>
+
+                <input type="radio" class="btn-check" name="session_type" id="type-duo" value="Duo" autocomplete="off">
+                <label class="btn pill-toggle flex-fill" for="type-duo">Duo</label>
+              </div>
+            </div>
+
+            <div class="mb-3 d-flex justify-content-between align-items-center px-3 py-2 rounded gray-bg">
+              <span>{{ modal.labels.price }}</span>
+              <strong id="modal-price"></strong>
+            </div>
+
+            <div class="mb-3">
+              <label for="modal-name" class="form-label">{{ modal.labels.name }}</label>
+              <input type="text" class="form-control" id="modal-name" name="name" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="modal-email" class="form-label">{{ modal.labels.email }}</label>
+              <input type="email" class="form-control" id="modal-email" name="email" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="modal-phone" class="form-label">{{ modal.labels.phone }}</label>
+              <input type="tel" class="form-control" id="modal-phone" name="phone">
+            </div>
+
+            <div class="mb-3">
+              <label for="modal-message" class="form-label">{{ modal.labels.message }}</label>
+              <textarea class="form-control" id="modal-message" name="message" rows="3"></textarea>
+            </div>
+
+            <!-- Scoped feedback banner inside the modal -->
+            <div class="form-message p-2 rounded mb-3 text-center" style="display: none;"></div>
+
+            <div class="text-center">
+              <button type="submit" class="btn custom-btn w-100">{{ modal.button }}</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
   </div>
 </section>

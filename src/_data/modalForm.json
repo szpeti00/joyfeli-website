@@ -1,0 +1,30 @@
+{
+  "en": {
+    "cta_button": "Choose this option",
+    "modal_title": "Request Coaching",
+    "button": "Send request",
+    "labels": {
+      "package": "Program",
+      "session_type": "Preference",
+      "price": "Price",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message (optional)"
+    }
+  },
+  "nl": {
+    "cta_button": "Kies dit pakket",
+    "modal_title": "Coaching aanvragen",
+    "button": "Aanvraag versturen",
+    "labels": {
+      "package": "Pakket",
+      "session_type": "Voorkeur",
+      "price": "Prijs",
+      "name": "Naam",
+      "email": "E-mailadres",
+      "phone": "Telefoonnummer",
+      "message": "Bericht (optioneel)"
+    }
+  }
+}

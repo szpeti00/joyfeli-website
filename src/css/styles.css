@@ -95,15 +95,6 @@ h6 {
   background-color: var(--light-green-color);
 }
 
-.custom-bg {
-  background: linear-gradient(to right, var(--light-gray-color) 0%, var(--white-color) 100%);
-}
-
-.overflow-hidden {
-  overflow-x: hidden;
-}
-
-
 /* =========================================
    Navbar Styles
 ========================================= */
@@ -215,7 +206,6 @@ h6 {
   background: linear-gradient(to bottom, var(--light-green-color) 0%, var(--white-color) 100%);
 }
 
-.bg-image,
 .bg-image-container {
   position: relative;
   height: 60vh;
@@ -259,25 +249,25 @@ h6 {
 .ptraining-text,
 .forher-text,
 .aboutme-text,
-.contact-text{
+.contact-text {
   bottom: 10%;
   height: auto;
   max-width: 60%;
 }
 
-.profile-img {
-  display: block;
-  max-height: 600px;
-  width: auto;
-  margin: auto;
-  border-radius: 50%;
-}
-
+.profile-img,
 .kayak-img {
   display: block;
   max-height: 600px;
   width: auto;
   margin: auto;
+}
+
+.profile-img {
+  border-radius: 50%;
+}
+
+.kayak-img {
   border-radius: 20px;
 }
 
@@ -339,7 +329,7 @@ h6 {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--yellow-color) 40%, var(--yellow-color));
+  background: var(--yellow-color);
   margin: 0 0.6em;
   box-shadow: 0 0 15px var(--yellow-color);
 }
@@ -410,16 +400,96 @@ h6 {
   height: 20px;
 }
 
-/* On hover, reset scaling  */
-.card:hover .toggle-icon::before,
-.card:hover .toggle-icon::after {
-  transform: scale(1);
-}
-
 /* When the collapse is open, the button won't have the "collapsed" class (bootstrap removes it) */
 .toggle-btn:not(.collapsed) .toggle-icon::after {
   transform: rotate(90deg);
   opacity: 0;
+}
+
+/* =========================================
+   Form Styles
+========================================= */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(5, 55, 66, 0.25);
+}
+
+/* =========================================
+   Modal Pill Toggles
+========================================= */
+.pill-toggle {
+  border: 1.5px solid var(--middle-gray-color);
+  border-radius: 20px;
+  color: var(--primary-color);
+  background-color: var(--white-color);
+  padding: 8px 20px;
+  transition: background-color var(--transition-speed),
+              border-color var(--transition-speed),
+              color var(--transition-speed);
+}
+
+.btn-check + .pill-toggle:hover,
+.btn-check + .pill-toggle:active {
+  border-color: var(--primary-color);
+  background-color: var(--light-gray-color);
+  color: var(--primary-color);
+}
+
+.btn-check:checked + .pill-toggle,
+.btn-check:checked + .pill-toggle:hover,
+.btn-check:checked + .pill-toggle:active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--white-color);
+}
+
+.btn-check:focus-visible + .pill-toggle {
+  box-shadow: 0 0 0 0.25rem rgba(5, 55, 66, 0.25);
+}
+
+/* =========================================
+   Custom Native Select (Chrome, Edge, Safari)
+========================================= */
+@supports (appearance: base-select) {
+  #modal-package,
+  #modal-package::picker(select) {
+    appearance: base-select;
+  }
+
+  /* Hide the browser arrow since Bootstrap .form-select already draws one */
+  #modal-package::picker-icon {
+    display: none;
+  }
+
+  #modal-package::picker(select) {
+    border: 1px solid var(--middle-gray-color);
+    border-radius: 12px;
+    padding: 6px;
+    background-color: var(--white-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  #modal-package option {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--gray-color);
+  }
+
+  #modal-package option:hover,
+  #modal-package option:focus {
+    background-color: var(--primary-light-color);
+    color: var(--primary-color);
+  }
+
+  #modal-package option:checked {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+  }
+
+  #modal-package option::checkmark {
+    color: var(--white-color);
+  }
 }
 
 /* =========================================
@@ -490,12 +560,6 @@ h6 {
 /* =========================================
    Carousel Styles
 ========================================= */
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
-  background-size: 100%, 100%;
-  background-repeat: no-repeat;
-  background-position: center;
-}
 
 .carousel-control-prev-icon {
   background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23053742' viewBox='0 0 8 8'%3E%3Cpath d='M5.25 0l-4 4 4 4 1.5-1.5-2.5-2.5 2.5-2.5-1.5-1.5z'/%3E%3C/svg%3E");
@@ -503,14 +567,6 @@ h6 {
 
 .carousel-control-next-icon {
   background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23053742' viewBox='0 0 8 8'%3E%3Cpath d='M2.75 0l-1.5 1.5 2.5 2.5-2.5 2.5 1.5 1.5 4-4-4-4z'/%3E%3C/svg%3E");
-}
-
-/* =========================================
-   Contact Links
-========================================= */
-#contact a[href^="tel:"]:hover,
-#contact a[href^="mailto:"]:hover {
-  color: var(--primary-color);
 }
 
 /* =========================================
@@ -535,11 +591,14 @@ h6 {
 }
 
 .nav-tabs .nav-link {
-  white-space: nowrap; /* Prevents text from breaking */
-  border: none;
-  background: transparent;
-  margin-bottom: 0;
   padding: 1rem 0;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.nav-tabs .nav-link,
+.nav-tabs .nav-link.active {
+  background-color: transparent;
 }
 
 .nav-tabs .nav-link,
@@ -554,13 +613,9 @@ h6 {
   color: var(--primary-color);
 }
 
-.nav-tabs .nav-link:hover {
-  color: var(--gray-color);
-}
-
+.nav-tabs .nav-link:hover,
 .nav-tabs .nav-link.active {
   color: var(--gray-color);
-  background-color: transparent;
 }
 
 .custom-tabs {
@@ -594,26 +649,25 @@ h6 {
   will-change: transform, width;
 }
 
-.separator-welcome::after {
+.separator-welcome::after,
+.separator::after,
+.separator-center::after {
   content: "";
   display: block;
   border-bottom: 2px solid var(--primary-color);
+}
+
+.separator-welcome::after {
   width: 300px;
   margin: 30px auto 20px auto;
 }
 
 .separator-center::after {
-  content: "";
-  display: block;
-  border-bottom: 2px solid var(--primary-color);
   width: 100px;
   margin: 20px auto 20px auto;
 }
 
 .separator::after {
-  content: "";
-  display: block;
-  border-bottom: 2px solid var(--primary-color);
   width: 100px;
   margin: 20px 0;
 }
@@ -661,7 +715,7 @@ h6 {
   justify-content: center;
   box-shadow: 0 4px 10px rgba(0,0,0,0.3);
   z-index: 1000;
-  transition: transform 0.3s ease;
+  transition: background-color var(--transition-speed) ease;
 }
 
 .whatsapp-btn:hover {
@@ -675,10 +729,6 @@ h6 {
 @media (max-width: 1199px) {
   body {
     font-size: 18px;
-  }
-
-  h1 {
-    font-size: var(--font-size-nav-xl);
   }
 
   .navbar {
@@ -701,12 +751,6 @@ h6 {
     border-width: 0;
   }
 
-  #offcanvasNavbar .nav-link {
-    font-size: var(--font-size-nav-lg);
-    font-weight: 700;
-    padding: 1.6rem 0;
-  }
-
   .footer-logo {
     height: 70px;
   }
@@ -715,12 +759,10 @@ h6 {
   .animate-slide-in-left,
   .animate-slide-in-right,
   .animate-slide-in-right-welcome {
-    animation: none;
     opacity: 1;
     transform: translateX(0);
   }
 
-  .bg-image,
   .bg-image-container {
     height: 40vh;
     min-height: 430px;
@@ -765,19 +807,10 @@ h6 {
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
   }
 
-  .dropdown-menu {
-    width: 100%;
-    color: var(--primary-color)
-  }
-
   .nav-tabs .nav-link,
   .nav-tabs .nav-link:focus,
   .nav-tabs .nav-link:hover {
     border: none !important;
-  }
-
-  .dropdown-menu .dropdown-item.active {
-    background-color: var(--primary-color);
   }
 
   #scrollToTopBtn {
@@ -795,7 +828,6 @@ h6 {
 }
 
 @media (max-width: 575px) {
-  .bg-image,
   .bg-image-container {
     border-radius: 0;
   }

@@ -145,15 +145,16 @@ tab_info:
           text: Buiten of andere locatie
 tab_pricing:
   title: Welk coachingstraject?
-  intro_text: >-
+  intro_text:
     Iedere vrouw heeft haar eigen behoeften, doelen en voorkeuren. Bekijk de
     verschillende mogelijkheden en **ontdek welke vorm** van coaching het beste
     bij jou past. Weet je nog niet zeker welke optie geschikt is voor jou?
     **Neem gerust contact** met me op. We kunnen samen jouw doelen bespreken en
     ontdekken welke begeleiding het beste aansluit bij jouw wensen.
 
-
     **Online Coaching** is het **hele jaar** door beschikbaar, zodat je overal aan je doelen kunt werken met persoonlijke begeleiding. **Live** en **Hybrid** Coaching zijn beschikbaar van **november tot en met april**.
+  cta_button: ""
+  modal_title: ""
   packages:
     - id: OnlineCoaching
       title: Online Coaching

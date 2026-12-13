@@ -142,14 +142,15 @@ tab_info:
           text: Outdoor or Alternative Locations
 tab_pricing:
   title: Which coaching program?
-  intro_text: >-
+  intro_text:
     Every woman has different needs, goals and preferences. **Explore the
     options** below and find the coaching that feels right for you. Not sure
     which option fits you best? **Feel free to get in touch**. We can talk
     through your goals and explore together what would work best for you.
 
-
     **Online Coaching** is available **year-round**, so you can work towards your goals from anywhere, with personalised support along the way. **Live** and **Hybrid** Coaching are available from **November to April**.
+  cta_button: ""
+  modal_title: ""
   packages:
     - id: OnlineCoaching
       title: Online Coaching

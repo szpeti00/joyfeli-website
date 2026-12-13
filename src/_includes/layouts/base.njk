@@ -18,6 +18,7 @@
   <meta property="og:description" content="{{ metaDescriptions[pageKey][locale] }}">
     <!-- Preload hero image on mobile -->
   <script>
+    {% if heroImage %}
     if (window.matchMedia('(max-width: 575px)').matches) {
       const link = document.createElement('link');
       link.rel = 'preload';
@@ -25,6 +26,7 @@
       link.href = '{{ heroImage }}';
       document.head.appendChild(link);
     }
+    {% endif %}
   </script>
   <!-- LocalBusiness Structured Data -->
     <script type="application/ld+json">
@@ -111,11 +113,11 @@
   <!-- Navbar with Offcanvas for Small Screens -->
   <nav class="navbar navbar-expand-xl {{ navbarClass | default('sticky-top') }}">
     <div class="container-fluid">
-      <a class="navbar-brand mx-lg-3" href={{ links.home[locale] }}>
+      <a class="navbar-brand mx-lg-3" href="{{ links.home[locale] }}">
         <picture>
           <source srcset="/img/logo.webp" type="image/webp">
           <source srcset="/img/logo.png" type="image/png">
-          <img src="/img/logo.png" alt="JoyFeli" class="navbar-logo" width="185.85" height="60">
+          <img src="/img/logo.png" alt="JoyFeli" class="navbar-logo" width="186" height="60">
         </picture>
       </a>
       <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="toggler">
@@ -145,7 +147,7 @@
             <picture>
               <source srcset="/img/only_drawing_logo.webp" type="image/webp">
               <source srcset="/img/only_drawing_logo.png" type="image/png">
-              <img src="/img/only_drawing_logo.png" alt="JoyFeli" class="footer-logo" width="126.7" height="150" loading="lazy">
+              <img src="/img/only_drawing_logo.png" alt="JoyFeli" class="footer-logo" width="127" height="150" loading="lazy">
             </picture>
           </a>
         </div>

@@ -149,6 +149,8 @@ tab_info:
 tab_pricing:
   title: Which coaching package?
   intro_text: ""
+  cta_button: ""
+  modal_title: ""
   packages:
     - id: onlinecoaching
       title: Online Coaching

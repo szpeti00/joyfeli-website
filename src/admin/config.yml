@@ -195,6 +195,9 @@ collections:
             fields:
               - {label: "Title", name: "title", widget: "string"}
               - {label: "Intro Text", name: "intro_text", widget: "markdown", required: false}
+              - { label: "Button Text (Optional)", name: "cta_button", widget: "string", required: false, hint: "Leave empty to use default" }
+              - { label: "Booking Popup Title (Optional)", name: "modal_title", widget: "string", required: false, hint: "Leave empty to use default" }
+              - label: "Pricing Packages"
               - label: "Pricing Packages"
                 name: "packages"
                 widget: "list"
